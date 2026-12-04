@@ -1442,4 +1442,11 @@ html[data-suite=EAR] body.hero-fit main.height-filled aside #priorities h2{flex:
 html[data-suite=EAR] body.hero-fit main.height-filled aside #priorities #recommendations{flex:1 0 auto!important;min-height:min-content!important;}
 }
 
+@media screen{
+html[data-suite] body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){
+ font-weight:400!important;letter-spacing:0!important;
+}
+html[data-suite] body :is(input,textarea)::placeholder{font-weight:400!important;letter-spacing:0!important;}
+}
+
 </style>
