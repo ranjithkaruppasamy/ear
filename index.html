@@ -719,13 +719,20 @@ function formBody(entry,id) {
   return new URLSearchParams(Object.entries(EAR_FORM_FIELDS).map(([name,key])=>[`entry.${key}`,values[name]]));
 }
 
+function earDownloadFilename(entry,at=new Date()) {
+  const company=entry.profile.Organization.replace(/[<>:"/\\|?*\x00-\x1F\x7F]/g,' ').replace(/\s+/g,' ').trim().replace(/\.+$/,'').slice(0,100)||'Organization';
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at);
+  const value=type=>parts.find(part=>part.type===type).value;
+  return 'EAR Report - '+company+' - '+value('year')+'-'+value('month')+'-'+value('day')+'.pdf';
+}
+
 function localDownload(entry) {
   const date = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'long',year:'numeric'}).format(new Date());
   const pdf = new Blob([renderEarPdf_(entry,date)],{type:'application/pdf'});
   const url = URL.createObjectURL(pdf);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'EAR Report.pdf';
+  link.download = earDownloadFilename(entry);
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
