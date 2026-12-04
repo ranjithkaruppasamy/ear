@@ -1418,4 +1418,15 @@ html[data-suite=EAR] body.hero-fit main.height-filled #questions #capabilityTagl
 }
 }
 
+@media screen{
+html[data-suite=EAR] body.hero-fit #heroViewNav button{width:auto!important;min-width:5rem!important;white-space:nowrap!important;padding:10px 16px!important;}
+html[data-suite=EAR] body.hero-fit #questions :is(#capabilityName,#capabilityTagline){font-family:inherit!important;font-style:normal!important;}
+@media(min-width:1001px){
+ html[data-suite=EAR] body.hero-fit main.height-filled aside{overflow:hidden!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled aside #results{flex:1.3 1 0!important;min-height:0!important;overflow:auto!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled aside #priorities{flex:1 1 0!important;min-height:0!important;overflow:auto!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled aside #actions{flex:none!important;}
+}
+}
+
 </style>
