@@ -1299,3 +1299,123 @@ html[data-suite=EAR] dialog button.secondary {background-color:#e8effb!important
 html[data-suite=EAR] dialog [role=option]:hover,html[data-suite=EAR] dialog [role=option][aria-selected=true] {background-color:#e8effb!important;}
 html[data-suite=EAR] dialog::backdrop {background:#102e5599!important;}
 </style>
+
+<style id="suite-refined-typography">
+
+/* Shared type scale. Layout, branding and application behavior remain unchanged. */
+@media screen {
+html[data-suite] {
+ --type-caption:.75rem; --type-meta:.8125rem; --type-compact:.875rem;
+ --type-body:.9375rem; --type-control:.875rem; --type-card:1.0625rem;
+ --type-section:1.125rem; --type-title:clamp(1.375rem,1.1rem + .45vw,1.625rem);
+ --type-hero:clamp(1.625rem,1.3rem + .7vw,2.125rem);
+ --type-number:clamp(1.75rem,1.4rem + .8vw,2.25rem);
+ font-size:100%; text-size-adjust:100%; -webkit-text-size-adjust:100%;
+}
+html[data-suite] body {font-size:var(--type-body)!important;line-height:1.5!important;-webkit-font-smoothing:antialiased;}
+html[data-suite] body :is(h1,h2,h3,h4){text-wrap:balance;font-weight:650;letter-spacing:-.02em;}
+html[data-suite] body :is(p,li,td,th,label,button,summary){overflow-wrap:break-word;}
+html[data-suite] body :is(p,li){font-size:var(--type-body);line-height:1.5;}
+html[data-suite] body :is(h2,h3){line-height:1.3;}
+html[data-suite] body h2 {font-size:var(--type-section);}
+html[data-suite] body h3 {font-size:var(--type-card);}
+html[data-suite] body :is(button,a.cta,.cta) {font-size:var(--type-control)!important;line-height:1.35!important;font-weight:600;letter-spacing:0!important;white-space:normal;}
+html[data-suite] body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-family:inherit;font-size:var(--type-control)!important;line-height:1.45!important;}
+html[data-suite] body :is(label,.field,.custom-field){font-size:var(--type-compact);line-height:1.4;}
+html[data-suite] body :is(.small,.muted,.caption,.meta,.note,small){font-size:var(--type-meta);line-height:1.45;}
+html[data-suite] body :is(.eyebrow,.kicker,.head-kicker,.explore-eyebrow,.home-kicker,.intro-kicker,.step-kicker,.eaw-panel-kicker,.eal-side-kicker){
+ font-size:var(--type-caption)!important;line-height:1.35!important;letter-spacing:.08em!important;font-weight:650;
+}
+html[data-suite] body header.suite-header .suite-brand-copy :is(h1,h2.screen-title){font-size:var(--type-title)!important;line-height:1.18!important;letter-spacing:-.025em!important;}
+html[data-suite] body header.suite-header .suite-eyebrow {font-size:.6875rem!important;line-height:1.35!important;letter-spacing:.1em!important;}
+html[data-suite] body header.suite-header .suite-subtitle {font-size:var(--type-meta)!important;line-height:1.4!important;}
+html[data-suite] body header.suite-header .suite-symbol {font-size:1rem!important;line-height:1!important;}
+html[data-suite] body header.suite-header :is(button,.suite-header-action) {font-size:var(--type-meta)!important;line-height:1.35!important;}
+html[data-suite] body :is(dialog#lead,dialog#eawLead,dialog#earConfirmation,dialog#eawDirectResult){
+ box-sizing:border-box;width:min(640px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;
+ max-height:calc(100dvh - 32px)!important;overflow:auto!important;padding:24px!important;
+}
+html[data-suite] body :is(dialog#lead,dialog#eawLead,dialog#earConfirmation,dialog#eawDirectResult) h2 {font-size:1.375rem!important;line-height:1.25!important;margin:0 0 10px!important;}
+html[data-suite] body :is(dialog#lead,dialog#eawLead,dialog#earConfirmation,dialog#eawDirectResult) p {font-size:var(--type-compact)!important;line-height:1.5!important;}
+html[data-suite] body :is(#leadFields,#eawLeadFields) label {font-size:var(--type-meta)!important;line-height:1.4!important;}
+html[data-suite] body :is(#leadFields,#eawLeadFields) :is(input:not([type=checkbox]):not([type=hidden]),select){font-size:.9375rem!important;min-height:42px!important;box-sizing:border-box;line-height:1.4!important;}
+html[data-suite] body :is(#leadFields,#eawLeadFields) #earDialInput {font-size:.875rem!important;}
+html[data-suite] body :is(#lead,#eawLead) :is(.consent,.eaw-direct-consent){font-size:var(--type-meta)!important;line-height:1.5!important;gap:10px!important;margin-top:14px!important;}
+html[data-suite] body :is(#lead,#eawLead) input[type=checkbox]{flex:none;width:17px;height:17px;margin-top:2px;}
+html[data-suite] body :is(#lead,#eawLead,#earConfirmation,#eawDirectResult) button {min-height:42px!important;font-size:var(--type-control)!important;}
+html[data-suite] body :is(#earDialList,.ear-dial ul){font-size:var(--type-compact)!important;line-height:1.45!important;}
+html[data-suite] body :is(#leadStatus,#eawDirectStatus):empty{display:none;}
+@media (max-width:1000px){
+ html[data-suite]{--type-body:.9375rem;--type-compact:.9375rem;--type-control:.9375rem;--type-card:1.125rem;--type-title:1.25rem;--type-hero:1.75rem;}
+ html[data-suite] body :is(button,a.cta,.cta){min-height:44px;}
+ html[data-suite] body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),
+ html[data-suite] body :is(#leadFields,#eawLeadFields) :is(input:not([type=checkbox]):not([type=hidden]),select),
+ html[data-suite] body :is(#leadFields,#eawLeadFields) #earDialInput {font-size:1rem!important;min-height:44px!important;}
+ html[data-suite] body header.suite-header .suite-brand-copy {min-width:0;}
+ html[data-suite] body header.suite-header .suite-brand-copy :is(h1,h2.screen-title) {font-size:clamp(1.125rem,2.5vw,1.375rem)!important;}
+}
+@media (max-width:480px){
+ html[data-suite] body :is(dialog#lead,dialog#eawLead,dialog#earConfirmation,dialog#eawDirectResult){width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:18px!important;max-height:calc(100dvh - 24px)!important;}
+ html[data-suite] body :is(#leadFields,#eawLeadFields){grid-template-columns:minmax(0,1fr)!important;gap:8px!important;}
+ html[data-suite] body :is(#leadFields,#eawLeadFields) .phone-input{grid-column:1/-1!important;grid-template-columns:88px minmax(0,1fr)!important;}
+ html[data-suite] body header.suite-header .suite-eyebrow {font-size:.625rem!important;letter-spacing:.06em!important;}
+}
+}
+
+@media screen {
+html[data-suite=EAR] body.hero-fit header.suite-header .suite-brand-copy h1{font-size:var(--type-title)!important;}
+html[data-suite=EAR] body.hero-fit header.suite-header .ear-header-tools p{font-size:var(--type-caption)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-feature h2{font-size:var(--type-hero)!important;line-height:1.18!important;letter-spacing:-.03em!important;}
+html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .introgrid article p,
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-feature .rating-intro p{font-size:var(--type-body)!important;line-height:1.5!important;}
+html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .ear-capability .hero-heading b{font-size:var(--type-card)!important;line-height:1.3!important;}
+html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .hero-acronym,
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-eyebrow{font-size:var(--type-caption)!important;line-height:1.35!important;letter-spacing:.08em!important;}
+html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .ear-capability .hero-bands>div>span {font-size:var(--type-meta)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-capability .hero-bands>div{grid-template-columns:4px 58px minmax(0,1fr)!important;min-height:22px!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-capability .hero-bands .band-dot{min-height:22px!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro :is(.ear-scale-heading,.ear-scale-axis,.ears-formula-label){font-size:var(--type-caption)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro :is(.ears-formula,.ear-facts){font-size:var(--type-meta)!important;line-height:1.45!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-facts b{font-size:1.125rem!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .rating-band strong{font-size:1.75rem!important;line-height:1.2!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .rating-band span{font-size:var(--type-meta)!important;line-height:1.35!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #intro .rating-band small{font-size:var(--type-caption)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro :is(.ear-card-link,.ears-cta button){font-size:var(--type-control)!important;line-height:1.35!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside h2 {font-size:var(--type-card)!important;line-height:1.3!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside :is(#assessmentStamp,#metrics .score-label,#metrics .score-fullforms,#metrics .metric small){font-size:var(--type-caption)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #metrics :is(.ear-number,.ear-org){font-size:var(--type-meta)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #metrics .ear-number {font-size:1.25rem!important;font-weight:650;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #metrics .ear-letter{font-size:2.5rem!important;line-height:1!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #metrics .ear-rung{font-size:var(--type-caption)!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #results p,
+html[data-suite=EAR] body.hero-fit main.height-filled aside #recommendations .ear-rating-copy :is(b,small){font-size:var(--type-meta)!important;line-height:1.4!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #recommendations :is(.ear-grade,small){font-size:var(--type-caption)!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled aside #actions .action-pair button{font-size:var(--type-control)!important;line-height:1.35!important;min-height:38px!important;}
+html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro #heroDisclaimer :is(p,h2){font-size:var(--type-caption)!important;line-height:1.5!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #questions :is(.survey-table .response-row th,.survey-table .dimension th){font-size:var(--type-compact)!important;line-height:1.45!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #questions :is(.survey-table .action-cell,.survey-table .dimension small,.mobile-survey-guide,.example-notice){font-size:var(--type-meta)!important;line-height:1.45!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #questions .capability-title{font-size:var(--type-section)!important;line-height:1.3!important;}
+html[data-suite=EAR] body.hero-fit main.height-filled #questions #capabilityTagline {font-size:var(--type-meta)!important;line-height:1.4!important;}
+@media(min-width:1001px){
+ html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro{overflow:auto!important;}
+ html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .introgrid{grid-template-rows:minmax(270px,1.22fr) repeat(2,minmax(220px,1fr))!important;min-height:min-content!important;max-height:none!important;flex:1 0 auto!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled aside{overflow:auto!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled aside :is(#results,#priorities){flex:1 0 auto!important;min-height:min-content!important;}
+}
+@media(max-width:1250px) and (min-width:1001px){
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-capability .hero-split{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-capability .hero-bands{width:100%!important;}
+ html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .introgrid{grid-template-rows:auto!important;grid-auto-rows:auto!important;flex:none!important;}
+}
+@media(max-width:1000px){
+ html[data-suite=EAR] body.hero-fit:not(.questionnaire-fit) main.height-filled #intro .introgrid{height:auto!important;max-height:none!important;flex:none!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .rating-band strong{font-size:1.375rem!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .rating-band span{font-size:.75rem!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .rating-band small{font-size:.6875rem!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-scale-heading{letter-spacing:.04em!important;}
+ html[data-suite=EAR] body.hero-fit main.height-filled #intro .ear-feature .rating-intro{gap:12px!important;}
+ html[data-suite=EAR] body.hero-fit header.suite-header .suite-brand-copy h1{font-size:1.125rem!important;}
+}
+}
+
+</style>
