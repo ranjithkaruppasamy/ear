@@ -522,13 +522,8 @@ function renderEarPdf_(entry, date) {
   });
   line(left,655,right,655,'#dbe4ef');
   heading(left,679,'DISCUSS YOUR AI ROADMAP');
-  text(left,699,'Ranjith Karuppasamy',13,ink,true);
-  text(left,716,'Independent AI Leadership Practice  |  Dubai, United Arab Emirates',9,muted);
-  [[left,171,'Book an AI Strategy Call',calendar,navy],[225,112,'LinkedIn',linkedin,'#0a66c2']].forEach(([x,w,label,url,color])=>{
-    box(x,732,w,32,color);
-    text(x+12,752,label,10,'#ffffff',true);
-    page.links.push({x,w,url});
-  });
+  [[left,171,'Book an AI Strategy Call',calendar,navy],[225,112,'LinkedIn',linkedin,'#0a66c2']].forEach(([x,w,label,url,color])=>{box(x,688,w,30,color);text(x+12,708,label,10,'#ffffff',true);page.links.push({x,w,url,y:688,h:30});});
+  ["Best regards,","Ranjith Karuppasamy","Fractional Chief AI & Growth Officer | Dubai, United Arab Emirates","Phone: +971 50 974 6691","LinkedIn: https://www.linkedin.com/in/ranjith-karuppasamy/"].forEach((value,i)=>text(left,738+i*13,value,8.5,muted,i===1));
   return assembleEarPdf_(pages,width,height,enc);
 }
 
@@ -538,7 +533,7 @@ function assembleEarPdf_(pages,width,height,enc) {
   for (const page of pages) {
     const stream=page.drawing.join('\n')+'\n';
     const streamId=objects.push('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
-    const links=page.links.map(({x,w,url})=>objects.push('<< /Type /Annot /Subtype /Link /Rect ['+x+' '+(height-764)+' '+(x+w)+' '+(height-732)+'] /Border [0 0 0] /A << /S /URI /URI ('+enc(url)+') >> >>')+' 0 R');
+    const links=page.links.map(({x,w,url,y=732,h=32})=>objects.push('<< /Type /Annot /Subtype /Link /Rect ['+x+' '+(height-y-h)+' '+(x+w)+' '+(height-y)+'] /Border [0 0 0] /A << /S /URI /URI ('+enc(url)+') >> >>')+' 0 R');
     pageIds.push(objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+streamId+' 0 R'+(links.length?' /Annots ['+links.join(' ')+']':'')+' >>')+' 0 R');
   }
   objects[0]='<< /Type /Catalog /Pages 2 0 R >>';
